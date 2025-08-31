@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digit Recognizer</title>
+</head>
+<body>
+    <input type="file" id="fileInput" accept="image/*" />
+    <button onclick="uploadImage()">Predict</button>
+    <p id="prediction"></p>
+
+    <script type="text/javascript">
+        async function uploadImage() {
+            const fileInput = document.getElementById("fileInput");
+            const file = fileInput.files[0];
+
+            if (!file) {
+                alert("Please select an image file");
+                return;
+            }
+            const formData = new FormData();
+            formData.append("file", file);
+
+            try {
+                const response = await fetch("http://localhost:8000/predict", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const data = await response.json();
+                console.log(data);
+                document.getElementById("prediction").innerHTML = `Prediction: ${data.prediction}`;
+            } catch (error) {
+                console.error("Error:", error);
+                alert("Error uploading image");
+            }
+        }
+    </script>
+</body>
+</html>
